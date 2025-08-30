@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>About</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header>
+    <div>
+        <a th:href="@{/}">Library</a>
+        <a th:href="@{/about}">About</a>
+        <a th:href="@{/books}">Books</a>
+    </div>
+    <nav class="right">
+        <span>Welcome, <span class="badge" th:text="${username}">Guest</span></span>
+        <a th:if="${#httpServletRequest.userPrincipal != null}" th:href="@{/logout}">Logout</a>
+        <a th:if="${#httpServletRequest.userPrincipal == null}" th:href="@{/login}">Login</a>
+    </nav>
+</header>
+<div class="container">
+    <div class="card">
+        <h2>About the Library</h2>
+        <p>We provide a curated collection of software engineering books.</p>
+    </div>
+</div>
+<footer>Spring Security Demo</footer>
+</body>
+</html>
